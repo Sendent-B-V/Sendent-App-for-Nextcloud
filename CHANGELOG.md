@@ -365,3 +365,9 @@
 - New installations store the Secure Mail default for the Secure Mail snippet instead of the file share default.
 ### Action required for customised guest accounts and upload request snippets
 - If you changed the guest accounts snippet or the upload request snippet, it still has no link to the files. Add the `{URL}` placeholder to it (for example `<a href="{URL}">{URL}</a>`), or reset the snippet to the default and reapply your changes.
+## Unreleased
+### Feature
+- Each Mail and Teams settings section has a one-line description and most settings have an info button that describes the setting, its options and the expected format.
+- Info buttons link to the matching help.sendent.com article where one exists.
+- Settings that only Outlook Classic reads are marked as such.
+- The "Changes are saved automatically" note is shown once per tab instead of in every section.
