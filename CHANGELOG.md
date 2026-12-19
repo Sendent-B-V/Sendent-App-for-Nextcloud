@@ -359,6 +359,7 @@
 
 ## Unreleased
 ### Feature
+- The MS Teams add-in can show Nextcloud's document editors inside a Teams tab. Enter the URL of the add-in under Group Settings > Teams Settings (Default group); without it nothing changes. Collabora Online needs Nextcloud 34 or later and one line in its own server configuration, which is shown below the setting.
 - Each Mail and Teams settings section has a one-line description and most settings have an info button that describes the setting, its options and the expected format.
 - Info buttons link to the matching help.sendent.com article where one exists.
 - Settings that only Outlook Classic reads are marked as such.

@@ -25,6 +25,7 @@ namespace OCA\Sendent\AppInfo;
 
 use OCA\Files\Event\LoadAdditionalScriptsEvent;
 use OCA\Files_Sharing\Event\BeforeTemplateRenderedEvent;
+use OCA\Sendent\Listener\AllowTeamsFramingListener;
 use OCA\Sendent\Listener\LoadAdditionalScriptsListener;
 use OCA\Sendent\Listener\ShareCreatedListener;
 use OCA\Sendent\Listener\ShareDeletedListener;
@@ -35,6 +36,7 @@ use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
 use OCP\FilesMetadata\IFilesMetadataManager;
 use OCP\FilesMetadata\Model\IMetadataValueWrapper;
+use OCP\Security\CSP\AddContentSecurityPolicyEvent;
 
 class Application extends App implements IBootstrap {
 	public const APPID = 'sendent';
@@ -49,6 +51,7 @@ class Application extends App implements IBootstrap {
 	public function register(IRegistrationContext $context): void {
 		$context->registerEventListener(LoadAdditionalScriptsEvent::class, LoadAdditionalScriptsListener::class);
 		$context->registerEventListener(BeforeTemplateRenderedEvent::class, LoadAdditionalScriptsListener::class);
+		$context->registerEventListener(AddContentSecurityPolicyEvent::class, AllowTeamsFramingListener::class);
 
 		if (class_exists('\\OCP\\Share\\Events\\ShareDeletedEvent')) {
 			$context->registerEventListener(\OCP\Share\Events\ShareDeletedEvent::class, ShareDeletedListener::class);

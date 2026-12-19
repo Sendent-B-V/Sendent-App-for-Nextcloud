@@ -24,6 +24,7 @@
 			:description="t('sendent', 'Where files shared from Microsoft Teams are stored and how users can open them.')"
 			:definitions="definitions"
 			:labels="labels" />
+		<TeamsAddinUrl v-if="settingsStore.currentGroupId === ''" />
 		<GuestAccountSettings client="teams" />
 	</div>
 </template>
@@ -32,8 +33,11 @@
 import { translate as t } from '@nextcloud/l10n'
 import SettingsSection from '../settings/SettingsSection.vue'
 import GuestAccountSettings from '../outlook/GuestAccountSettings.vue'
+import TeamsAddinUrl from './TeamsAddinUrl.vue'
 import { getSettingsForSection } from '../../common/settingsRegistry'
+import { useSettingsStore } from '../../stores/settings'
 
+const settingsStore = useSettingsStore()
 const definitions = getSettingsForSection('Teams')
 
 const labels: Record<string, string> = {

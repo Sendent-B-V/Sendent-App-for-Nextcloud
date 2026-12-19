@@ -26,6 +26,7 @@ namespace OCA\Sendent\Settings;
 use OCA\Sendent\Constants;
 use OCA\Sendent\Service\LicenseManager;
 use OCA\Sendent\Service\LicenseService;
+use OCA\Sendent\Service\TeamsAddinService;
 use OCP\App\IAppManager;
 use OCP\AppFramework\Http\TemplateResponse;
 use OCP\AppFramework\Services\IAppConfig;
@@ -92,6 +93,11 @@ class SendentSettings implements ISettings {
 		]);
 
 		$this->initialState->provideInitialState('tags', $this->getTagState());
+		$this->initialState->provideInitialState('teamsAddin', [
+			'url' => $this->appConfig->getAppValueString(Constants::CONFIG_TEAMS_ADDIN_URL, ''),
+			'teamsHosts' => TeamsAddinService::TEAMS_HOSTS,
+			'usesCollabora' => $this->appManager->isInstalled('richdocuments'),
+		]);
 
 		$groups = $this->initializeGroups();
 		$this->initialState->provideInitialState('ncGroups', array_values($groups['ncGroups']));

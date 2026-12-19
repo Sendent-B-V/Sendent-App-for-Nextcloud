@@ -110,6 +110,8 @@ return [
 		['name' => 'tag#show', 'url' => '/api/1.0/tag/{id}', 'verb' => 'GET'],
 		['name' => 'tag#create', 'url' => '/api/1.0/tag', 'verb' => 'POST'],
 
+		['name' => 'teams_addin#update', 'url' => '/api/1.0/teamsaddin', 'verb' => 'PUT'],
+
 		['name' => 'termsagreement_api#agree', 'url' => '/api/1.0/termsagreement/agree/{version}', 'verb' => 'POST'],
 		['name' => 'termsagreement_api#isAgreed', 'url' => '/api/1.0/termsagreement/isagreed/{version}', 'verb' => 'GET'],
 

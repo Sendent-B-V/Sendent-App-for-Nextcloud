@@ -101,11 +101,12 @@ class SendentSettingsTest extends TestCase {
 
 	public function testForm() {
 		$this->appManager
-			->expects($this->exactly(2))
+			->expects($this->exactly(3))
 			->method('isInstalled')
 			->will($this->returnValueMap([
 				['files_retention', true],
 				['files_automatedtagging', false],
+				['richdocuments', true],
 			]));
 		$this->appManager
 			->expects($this->once())
@@ -138,7 +139,7 @@ class SendentSettingsTest extends TestCase {
 			}));
 
 		$this->initialState
-			->expects($this->exactly(5))
+			->expects($this->exactly(6))
 			->method('provideInitialState');
 
 		$response = $this->settings->getForm();

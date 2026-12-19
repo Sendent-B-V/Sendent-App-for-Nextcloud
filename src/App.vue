@@ -50,6 +50,7 @@ import { useTermsStore } from './stores/terms'
 import { useGroupsStore } from './stores/groups'
 import { useLicenseStore } from './stores/license'
 import { useRetentionStore } from './stores/retention'
+import { useTeamsAddinStore } from './stores/teamsAddin'
 import TermsAgreement from './components/TermsAgreement.vue'
 import TabContainer from './components/TabContainer.vue'
 import GeneralTab from './components/general/GeneralTab.vue'
@@ -59,6 +60,7 @@ const termsStore = useTermsStore()
 const groupsStore = useGroupsStore()
 const licenseStore = useLicenseStore()
 const retentionStore = useRetentionStore()
+const teamsAddinStore = useTeamsAddinStore()
 
 const mainTabs = [
 	{ id: 'general', label: t('sendent', 'General') },
@@ -70,6 +72,7 @@ onMounted(async () => {
 	groupsStore.loadInitialState()
 	licenseStore.loadInitialState()
 	retentionStore.loadInitialState()
+	teamsAddinStore.loadInitialState()
 
 	// Check terms agreement
 	await termsStore.checkAgreement()
