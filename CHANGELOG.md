@@ -357,7 +357,9 @@
 - The release notes endpoint is restricted to administrators and requires a CSRF token.
 - Documentation links point to the new help.sendent.com locations.
 
-## Unreleased
+## 4.6.6 - 2026-12-31
+### Fix
+- Minor improvements to license handling.
 ### Feature
 - Each Mail and Teams settings section has a one-line description and most settings have an info button that describes the setting, its options and the expected format.
 - Info buttons link to the matching help.sendent.com article where one exists.
