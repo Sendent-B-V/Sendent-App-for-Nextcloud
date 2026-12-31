@@ -166,12 +166,12 @@ class LicenseApiController extends ApiController {
 
 	}
 	/**
-	 * Returns license status for group $ncgroup
+	 * Admin-only: returns license status, including key and email, for any group $ncgroup.
+	 * Users get their own license through show().
 	 *
 	 * @param string $ncgroup
 	 * @return DataResponse
 	 */
-	#[NoAdminRequired]
 	#[NoCSRFRequired]
 	public function showForNCGroup(string $ncgroup = ''): DataResponse {
 
@@ -211,7 +211,6 @@ class LicenseApiController extends ApiController {
 					// Reports license status
 					$email = $result[0]->getEmail();
 					$licensekey = $result[0]->getLicensekeytoken();
-					$this->logger->info('License key returned is: ' . $licensekey);
 					$dateExpiration = $result[0]->getDatelicenseend();
 					$dateLastCheck = $result[0]->getDatelastchecked();
 					$level = $result[0]->getLevel();
@@ -290,12 +289,12 @@ class LicenseApiController extends ApiController {
 		}
 	}
 	/**
-	 * Returns license status for group $ncgroup
+	 * Admin-only: returns license status, including key and email, for any group $ncgroup.
+	 * Users get their own license through show().
 	 *
 	 * @param string $ncgroup
 	 * @return DataResponse
 	 */
-	#[NoAdminRequired]
 	#[NoCSRFRequired]
 	public function showForNCGroupInternal(string $ncgroup = ''): DataResponse {
 
@@ -335,7 +334,6 @@ class LicenseApiController extends ApiController {
 					// Reports license status
 					$email = $result[0]->getEmail();
 					$licensekey = $result[0]->getLicensekey();
-					$this->logger->info('License key returned is: ' . $licensekey);
 					$dateExpiration = $result[0]->getDatelicenseend();
 					$dateLastCheck = $result[0]->getDatelastchecked();
 					$level = $result[0]->getLevel();
@@ -406,7 +404,6 @@ class LicenseApiController extends ApiController {
 				} elseif (count($result) > 0 && $result[0]->getLevel() == License::ERROR_VALIDATING) {
 					$email = $result[0]->getEmail();
 					$licensekey = $result[0]->getLicensekey();
-					$this->logger->info('License key returned is: ' . $licensekey);
 					$dateExpiration = $result[0]->getDatelicenseend();
 					$dateLastCheck = $result[0]->getDatelastchecked();
 					$level = $result[0]->getLevel();
@@ -424,7 +421,6 @@ class LicenseApiController extends ApiController {
 			$this->logger->error('Cannot verify license');
 			$email = $result[0]->getEmail();
 			$licensekey = $result[0]->getLicensekey();
-			$this->logger->info('License key returned is: ' . $licensekey);
 			$dateExpiration = $result[0]->getDatelicenseend();
 			$dateLastCheck = $result[0]->getDatelastchecked();
 			$level = $result[0]->getLevel();
